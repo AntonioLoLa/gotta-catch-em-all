@@ -42,7 +42,7 @@ export default {
     PokedexMiddleware ,
   },
   mounted() {
-    fetch('http://localhost:8081/initial_info')
+    fetch('/initial_info')
       .then(response => {
         if (!response.ok) {
           //throw new Error('Network response was not ok');

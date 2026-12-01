@@ -1,0 +1,11 @@
+services:
+  game:
+    build: .
+    image: gotta-catch-em-all
+    ports:
+      - "8081:8081"
+    volumes:
+      - savegame:/app/data   # keeps your save between restarts
+
+volumes:
+  savegame:

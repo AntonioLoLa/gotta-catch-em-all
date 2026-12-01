@@ -16,7 +16,7 @@ export default {
     },
     methods:{
         catching(){
-            fetch('http://localhost:8081/capture')
+            fetch('/capture')
                 .then(response => {
                     if (response.status === 400) {
                         this.currentState='MAIN';

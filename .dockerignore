@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+gotta-catch-em-all-BACKEND/public
+gotta-catch-em-all-BACKEND/data
+**/save_file.txt
+.git
+.github
+docs

@@ -29,7 +29,45 @@ export default {
         'onMovementDown',
         'onMovementLeft',
         'onMovementRight'
-    ]
+    ],
+    // Keyboard controls mirror the on-screen buttons: arrows/WASD move, Z/Enter = A,
+    // X/Backspace = B, Escape/M = MENU.
+    data() {
+        return {
+            keyMap: {
+                ArrowUp: 'onMovementUp', w: 'onMovementUp',
+                ArrowDown: 'onMovementDown', s: 'onMovementDown',
+                ArrowLeft: 'onMovementLeft', a: 'onMovementLeft',
+                ArrowRight: 'onMovementRight', d: 'onMovementRight',
+                z: 'onButtonA', Enter: 'onButtonA',
+                x: 'onButtonB', Backspace: 'onButtonB',
+                Escape: 'onButtonMenu', m: 'onButtonMenu',
+            },
+        };
+    },
+    methods: {
+        eventFor(e) {
+            return this.keyMap[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+        },
+        onKeyDown(e) {
+            const event = this.eventFor(e);
+            if (!event) return;
+            e.preventDefault();
+            if (!e.repeat) this.$emit(event, true);
+        },
+        onKeyUp(e) {
+            const event = this.eventFor(e);
+            if (event) this.$emit(event, false);
+        },
+    },
+    mounted() {
+        window.addEventListener('keydown', this.onKeyDown);
+        window.addEventListener('keyup', this.onKeyUp);
+    },
+    unmounted() {
+        window.removeEventListener('keydown', this.onKeyDown);
+        window.removeEventListener('keyup', this.onKeyUp);
+    },
 };
 </script>
 

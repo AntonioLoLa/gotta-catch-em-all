@@ -1,7 +1,10 @@
 {
-  "name": "pokemon-stw",
-  "version": "0.0.0",
+  "name": "gotta-catch-em-all-frontend",
+  "version": "1.0.0",
   "private": true,
+  "description": "Vue 3 client for Gotta Catch Em All, a tile-based creature-catching web game",
+  "author": "Antonio Lozano Larrubia",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

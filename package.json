@@ -1,0 +1,13 @@
+{
+  "name": "gotta-catch-em-all",
+  "private": true,
+  "description": "Tile-based 2D creature-catching web game: Vue 3 client + Express API",
+  "scripts": {
+    "setup": "npm ci --prefix gotta-catch-em-all-BACKEND && npm ci --prefix gotta-catch-em-all-FRONTEND",
+    "build": "npm run build --prefix gotta-catch-em-all-FRONTEND",
+    "start": "npm start --prefix gotta-catch-em-all-BACKEND",
+    "dev": "npm run dev --prefix gotta-catch-em-all-FRONTEND",
+    "test": "npm test --prefix gotta-catch-em-all-BACKEND"
+  },
+  "license": "MIT"
+}

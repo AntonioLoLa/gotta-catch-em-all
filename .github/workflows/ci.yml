@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            gotta-catch-em-all-BACKEND/package-lock.json
+            gotta-catch-em-all-FRONTEND/package-lock.json
+      - run: npm run setup
+      - name: Backend tests
+        run: npm test
+      - name: Build client
+        run: npm run build
+      - name: Smoke test (server serves the game and the API)
+        run: |
+          npm start &
+          for i in $(seq 1 20); do curl -fs http://localhost:8081/initial_info && break; sleep 0.5; done
+          curl -fs http://localhost:8081/ | grep -q '<div id="app">'
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: docker build -t gotta-catch-em-all .
+      - name: Smoke test container
+        run: |
+          docker run -d -p 8081:8081 --name game gotta-catch-em-all
+          for i in $(seq 1 20); do curl -fs http://localhost:8081/initial_info && break; sleep 0.5; done
+          curl -fs http://localhost:8081/ | grep -q '<div id="app">'

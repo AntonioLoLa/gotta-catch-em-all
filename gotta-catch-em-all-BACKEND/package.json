@@ -1,15 +1,20 @@
 {
-    "name": "pokemon",
-    "version": "1.0.0",
-    "description": "",
-    "main": "app.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1"
-    },
-    "author": "",
-    "license": "ISC",
-    "dependencies": {
-        "cors": "^2.8.5",
-        "express": "^4.19.1"
-    }
+  "name": "gotta-catch-em-all-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API for Gotta Catch Em All: game rules as promises and save-game persistence",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Antonio Lozano Larrubia",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.1"
+  }
 }
