@@ -40,7 +40,7 @@ export default {
             }
         },
         buttonA(newValue) {
-            if(newValue && !inWildEncounter){
+            if(newValue){
                 if (this.selectorPos == 2 || this.state=='SAVED') {
                 this.$emit('update:inMenu', false)
             } else {
@@ -53,7 +53,7 @@ export default {
                         "direction": this.direction,
                         "pokedex": this.pokemonRegister,
                     };
-                    fetch('http://localhost:8081/save', {
+                    fetch('/save', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
