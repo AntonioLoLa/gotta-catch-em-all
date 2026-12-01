@@ -46,7 +46,7 @@ export default {
       //manejar casos
       this.inGrass=true;
       this.$emit('inGrass',true);
-        fetch('http://localhost:8081/enter_grass')
+        fetch('/enter_grass')
           .then(response => {
             if (response.status === 400) {
               console.log("Wild Encounter");
@@ -59,7 +59,7 @@ export default {
       
     },
     handleExitedGrass() {
-      fetch('http://localhost:8081/leave_grass')
+      fetch('/leave_grass')
       .then(()=>{
         this.inGrass=false;
         this.$emit('inGrass',false);
@@ -88,7 +88,7 @@ export default {
         if((blocks[this.currentPlayerY+1][this.currentPlayerX]==10 && this.direction == 'south') ||
           (blocks[this.currentPlayerY][this.currentPlayerX+1]==10 && this.direction == 'east') ||
           (blocks[this.currentPlayerY-1][this.currentPlayerX]==10 && this.direction == 'north')){
-          fetch('http://localhost:8081/my_status_code_is_unknown')
+          fetch('/my_status_code_is_unknown')
           .then(response => {
             if (response.status === 201) {
               console.log("Unown Encounter");
